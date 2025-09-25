@@ -8,8 +8,8 @@ class DatabaseNotification implements NotificationInterface, ShouldQueue
 {
     use Queueable;
 
-    public function send(string $message):void
+    public function send(array $data): void
     {
-        echo "Database stored: $message\n";
+        echo "Database stored: " . $data['message'];
     }
 }

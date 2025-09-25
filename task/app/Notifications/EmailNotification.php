@@ -7,8 +7,8 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 class EmailNotification implements NotificationInterface, ShouldQueue
 {
     use Queueable;
-    public function send(string $message): void
+    public function send(array $data): void
     {
-        echo "Email sent: $message\n";
+        echo "Email sent: ".$data['message'];
     }
 }

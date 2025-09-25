@@ -1,20 +1,27 @@
 <?php 
 namespace App\Http\Controllers;
 
-use App\Notifications\Senders\EmailNotificationSender;
-use App\Notifications\Senders\SmsNotificationSender;
+use App\Services\NotificationService;
 
-class InvoiceController extends Controller {
-
-    public function CreateInvoice()
+class InvoiceController extends Controller 
+{
+    public function createInvoice()
     {
-        $factory = new EmailNotificationSender();
-        $factory->notify('invoice_created');
+        $user = auth()->user();
 
-        $factory = new SmsNotificationSender();
-        $factory->notify('low_stock_alert');
+        $data = [
+            'message' => 'Invoice INV-123 created successfully',
+            'invoice_id' => 123,
+            'amount' => 500,
+        ];
 
-        return response()->json(['message' => 'Invoice processed and notifications sent.']);
+        $service = new NotificationService();
+        $results = $service->sendNotification('invoice_created', $user, $data);
+
+        return response()->json([
+            'message' => 'Invoice processed and notifications sent.',
+            'results' => $results
+        ]);
     }
 
 }

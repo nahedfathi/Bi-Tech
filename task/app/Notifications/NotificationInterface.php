@@ -3,5 +3,5 @@ namespace App\Notifications;
 
 interface NotificationInterface
 {
-    public function send(string $message): void;
+    public function send(array $data): void;
 }
